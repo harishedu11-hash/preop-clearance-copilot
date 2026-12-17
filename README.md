@@ -2,10 +2,17 @@
 
 > **Disclaimer:** **SYNTHETIC DATA ONLY** — Non-clinically validated prototype built on MITRE Synthea (zero-PHI) data for Clinical AI Product Management portfolio demonstration. Not intended for patient care or clinical decision-making.
 
-## Overview
-Day-of-surgery cancellations driven by missed anticoagulant holds, unflagged allergies, or incomplete comorbidity workups cost surgical centers **$1,500–$4,000+ per cancelled OR slot**.
+## What Does This Do? (A Real-World Scenario)
+Imagine a patient is scheduled for knee surgery next Tuesday. A week before the operation, a Pre-Admission Testing (PAT) nurse has to dig through years of messy medical records—medications, past diagnoses, and allergies—to make sure it is safe to operate.
 
-This project demonstrates a **Hybrid Clinical AI Triage Copilot** designed for Pre-Admission Testing (PAT) nurses and perioperative teams, pairing a **deterministic safety layer** with an **LLM clinical context layer** (`gemini-3.5-flash-lite` with `gemini-3.5-flash` fallback).
+* **Without this tool:** The nurse spends 20+ minutes manually hunting through charts. If a blood thinner (like **Warfarin**) or a hidden risk (like a **recent infection or pregnancy**) is missed, the surgery gets cancelled on the morning of the procedure—delaying care and costing the hospital **$1,500–$4,000+ per empty operating room slot**.
+* **With this Copilot:** The tool reads the patient's chart in seconds and acts as a **two-part safety net** for the nurse:
+  1. **The Strict Checklist (Deterministic Rules):** Scans 100% of the medication and allergy tables so critical surgical risks (blood thinners, heart/lung conditions, latex/drug allergies) are **never missed**.
+  2. **The Clinical Assistant (Gemini AI):** Reads the broader patient history to spot nuanced risks a rigid checklist might miss (such as pregnancy or active infections) and drafts **targeted questions** the nurse should ask the patient before surgery.
+
+> **Important:** The Copilot never "clears" or "cancels" a surgery on its own—it highlights the evidence and hands the final decision to the clinician.
+
+---
 
 ## Key Ablation Findings (Why Hybrid?)
 Evaluated across **1,171 synthetic patients** (MITRE Synthea), where deterministic rules flagged **523 patients (44.7%)**: `98` anticoagulant/antiplatelet, `420` cardio/respiratory, and `141` allergy records.
