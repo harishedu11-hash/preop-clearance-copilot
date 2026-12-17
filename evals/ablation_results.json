@@ -1,0 +1,38 @@
+{
+  "disclaimer": "SYNTHETIC DATA ONLY \u2014 Non-clinically validated prototype for Clinical AI PM portfolio evaluation. Not for clinical decision-making.",
+  "sample_size": 2,
+  "comparisons": [
+    {
+      "patient_id": "76982e06-f8b8-4509-9ca3-65a99c8650fe",
+      "deterministic_flags": {
+        "patient_id": "76982e06-f8b8-4509-9ca3-65a99c8650fe",
+        "anticoag_antiplatelet_flags": [],
+        "cardio_respiratory_flags": [],
+        "allergies": [
+          "Latex allergy",
+          "Shellfish allergy"
+        ]
+      },
+      "llm_model_used": "gemini-3.5-flash-lite",
+      "llm_latency_ms": 1377.6,
+      "llm_raw_output": "```json\n{\n  \"identified_risks\": [\n    \"Latex allergy\",\n    \"Shellfish allergy\",\n    \"Acute viral pharyngitis\",\n    \"Otitis media\",\n    \"Escherichia coli urinary tract infection\",\n    \"Viral sinusitis\",\n    \"Normal pregnancy\"\n  ],\n  \"missing_info_questions\": [\n    \"What specific surgical procedure is planned, and what is the gestational age of the pregnancy?\",\n    \"When did the acute infections (pharyngitis, otitis media, UTI, and sinusitis) start and are they currently being treated or resolved?\"\n  ]\n}\n```"
+    },
+    {
+      "patient_id": "e4f1bd35-93ae-418b-b8cf-d39c3fbb069c",
+      "deterministic_flags": {
+        "patient_id": "e4f1bd35-93ae-418b-b8cf-d39c3fbb069c",
+        "anticoag_antiplatelet_flags": [
+          "Warfarin Sodium 5 MG Oral Tablet"
+        ],
+        "cardio_respiratory_flags": [
+          "Atrial Fibrillation",
+          "Hypertension"
+        ],
+        "allergies": []
+      },
+      "llm_model_used": "gemini-3.5-flash-lite",
+      "llm_latency_ms": 893.3,
+      "llm_raw_output": "```json\n{\n  \"identified_risks\": [\n    \"Hypertension\",\n    \"Body mass index 30+ - obesity\",\n    \"Prediabetes\",\n    \"Anemia\",\n    \"Atrial Fibrillation\"\n  ],\n  \"missing_info_questions\": [\n    \"Are you currently taking any blood thinners or other medications for your Atrial Fibrillation?\",\n    \"Have you experienced any recent symptoms related to your anemia or prediabetes?\"\n  ]\n}\n```"
+    }
+  ]
+}
